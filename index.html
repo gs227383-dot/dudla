@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Birthday Secret 🎀</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f7b7d7, #b6e0ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ---------- Floating Shapes ---------- */
+.shape {
+  position: absolute;
+  opacity: 0.25;
+  animation: float 10s infinite ease-in-out;
+}
+
+.circle { width: 80px; height: 80px; border-radius: 50%; background: white; }
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-40px); }
+  100% { transform: translateY(0); }
+}
+
+/* ---------- Container ---------- */
+.container {
+  background: rgba(255,255,255,0.88);
+  border-radius: 25px;
+  padding: 30px;
+  width: 90%;
+  max-width: 350px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+
+h1 { color: #ff5fa2; font-size: 22px; }
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 12px;
+  border: 2px solid #ffc0dd;
+  font-size: 16px;
+  text-align: center;
+}
+
+button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 15px;
+  border: none;
+  background: #ff7bbf;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover { background: #ff5fa2; }
+
+/* ---------- Lock ---------- */
+.lock {
+  font-size: 50px;
+  margin: 15px 0;
+  transition: transform 0.6s;
+}
+
+.lock.open {
+  transform: rotateY(180deg) scale(1.2);
+}
+
+/* ---------- Result ---------- */
+.result {
+  display: none;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.pin {
+  font-size: 36px;
+  color: #6a5cff;
+  font-weight: bold;
+}
+
+.message {
+  color: #ff5fa2;
+  font-size: 14px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Confetti ---------- */
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: pink;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- Love Letter ---------- */
+.letter {
+  display: none;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.letter p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.stickers {
+  font-size: 22px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="shape circle" style="top:10%; left:5%"></div>
+<div class="shape circle" style="bottom:10%; right:10%"></div>
+
+<div class="container">
+
+<!-- STEP 1 -->
+<div id="step1">
+  <h1>🎀 Birthday Secret 🎀</h1>
+  <p>Enter the secret code 💖</p>
+
+  <div class="lock" id="lock">🔒</div>
+
+  <input type="password" id="secretInput" placeholder="Enter secret code" />
+  <button onclick="checkCode()">Unlock 🎁</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="result" id="result">
+  <div class="lock open">🔓</div>
+  <p>Your secret PIN is</p>
+  <div class="pin">2212</div>
+  <div class="message">the day, my dudla born 💕</div>
+  <div class="stickers">🎂 🎀 💖</div>
+  <button onclick="openLetter()">Open Letter 💌</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="letter" id="letter">
+  <h1>💌 My Love</h1>
+  <p>
+    On 22nd December, the world quietly became more beautiful —
+    because **you were born**.  
+    Every smile of yours feels like home,
+    every moment with you is my favorite memory.
+    This is just a small surprise,
+    but my love for you is endless. 💖
+  </p>
+  <div class="stickers">🎀 🌸 💕</div>
+</div>
+
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function checkCode() {
+  const input = document.getElementById("secretInput").value;
+  const result = document.getElementById("result");
+  const lock = document.getElementById("lock");
+  const music = document.getElementById("bgMusic");
+
+  if (input === "6inch") {
+    lock.classList.add("open");
+    result.style.display = "block";
+    music.play().catch(()=>{});
+    confettiBoom();
+  } else {
+    lock.style.transform = "shake 0.3s";
+    alert("Wrong code 😢 Try again");
+  }
+}
+
+function confettiBoom() {
+  for (let i = 0; i < 80; i++) {
+    const confetti = document.createElement("div");
+    confetti.className = "confetti";
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.background =
+      ["#ff5fa2", "#6a5cff", "#ffd1e8"][Math.floor(Math.random()*3)];
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 3000);
+  }
+}
+
+function openLetter() {
+  document.getElementById("step1").style.display = "none";
+  document.getElementById("result").style.display = "none";
+  document.getElementById("letter").style.display = "block";
+}
+</script>
+
+</body>
+</html>
